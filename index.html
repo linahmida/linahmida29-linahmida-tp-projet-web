@@ -1,0 +1,66 @@
+
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ma To-Do List</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- En-tête -->
+    <header>
+        <h1>Ma To-Do List</h1>
+        <p>Organisez vos tâches et gérez votre temps !</p>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+
+        <section>
+
+            <h2>Mes tâches</h2>
+
+            <!-- Formulaire d'ajout -->
+            <form id="taskForm">
+
+                <label for="taskInput">Ajouter une tâche :</label>
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Écrire une nouvelle tâche..."
+                    required
+                >
+
+                <button type="submit">Ajouter</button>
+
+            </form>
+
+            <!-- Liste des tâches -->
+            <ul id="taskList">
+            </ul>
+
+            <!-- Compteur -->
+            <p id="taskCounter">Tâches restantes : 0</p>
+
+        </section>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>&copy; 2026 - Ma To-Do List</p>
+    </footer>
+
+</body>
+
+</html>
+
