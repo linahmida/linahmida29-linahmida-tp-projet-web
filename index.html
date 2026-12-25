@@ -6,59 +6,61 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mes projets Web</title>
+
+    <title>Ma To-Do List</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
+    <!-- En-tête -->
     <header>
-        <h1>Bienvenue sur mes projets Web</h1>
-
-        <p>Nom : Lina Hmida</p>
-        <p>Filière : E-business - L2</p>
+        <h1>Ma To-Do List</h1>
+        <p>Organisez vos tâches et gérez votre temps !</p>
     </header>
 
+    <!-- Contenu principal -->
     <main>
 
-        <h2>Liste de mes projets</h2>
+        <section>
 
-        <ul>
-            <li>
-                <a href="to-do-list/index.html">
-                    Projet 1 - to-do-list
-                </a>
-            </li>
+            <h2>Mes tâches</h2>
 
-            <li>
-                <a href="portfolio-personnel/index.html">
-                    Projet 2 - portfolio
-                </a>
-            </li>
+            <!-- Formulaire d'ajout -->
+            <form id="taskForm">
 
-            <li>
-                <a href="restaurant/index.html">
-                    Projet 3 - restaurant
-                </a>
-            </li>
+                <label for="taskInput">Ajouter une tâche :</label>
 
-            <li>
-                <a href="convertix/index.html">
-                    Projet 4 - convertix
-                </a>
-            </li>
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Écrire une nouvelle tâche..."
+                    required
+                >
 
-            <li>
-                <a href="Pierre – Feuille – Ciseaux/index.html">
-                    Projet 5 - Pierre-Feuille-Ciseaux
-                </a>
-            </li>
-        </ul>
+                <button type="submit">Ajouter</button>
+
+            </form>
+
+            <!-- Liste des tâches -->
+            <ul id="taskList">
+            </ul>
+
+            <!-- Compteur -->
+            <p id="taskCounter">Tâches restantes : 0</p>
+
+        </section>
 
     </main>
 
+    <!-- Pied de page -->
     <footer>
-        <p>Mes travaux de développement Web</p>
+        <p>&copy; 2026 - Ma To-Do List</p>
     </footer>
 
 </body>
+
 </html>
+
