@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ConvertiX - Convertisseur d'unités</title>
+
+    <!-- Fichier CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Fichier JavaScript -->
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- =================================
+         1. EN-TETE
+    ================================== -->
+
+    <header class="header">
+
+        <a href="#" class="logo">
+            Converti<span>X</span>
+        </a>
+
+        <p>Votre convertisseur d'unités simple et rapide</p>
+
+    </header>
+
+
+    <!-- =================================
+         2. CONTENU PRINCIPAL
+    ================================== -->
+
+    <main>
+
+        <section class="convertisseur">
+
+            <div class="section-title">
+
+                <h1>Convertisseur d'unités</h1>
+
+                <p>
+                    Convertissez facilement vos unités
+                    en quelques secondes.
+                </p>
+
+            </div>
+
+
+            <!-- Choix de la catégorie -->
+
+            <div class="form-group">
+
+                <label for="categorie">
+                    Catégorie de conversion :
+                </label>
+
+                <select id="categorie">
+
+                    <option value="longueur">Longueur</option>
+
+                    <option value="masse">Masse</option>
+
+                    <option value="temperature">Température</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Valeur à convertir -->
+
+            <div class="form-group">
+
+                <label for="valeur">
+                    Valeur à convertir :
+                </label>
+
+                <input
+                    type="number"
+                    id="valeur"
+                    placeholder="Entrez une valeur"
+                    step="any">
+
+            </div>
+
+
+            <!-- Choix des unités -->
+
+            <div class="unites-container">
+
+                <!-- Unité de départ -->
+
+                <div class="form-group">
+
+                    <label for="uniteDepart">
+                        De :
+                    </label>
+
+                    <select id="uniteDepart">
+                    </select>
+
+                </div>
+
+
+                <!-- Bouton inverser -->
+
+                <button
+                    type="button"
+                    id="inverserButton"
+                    class="inverser-button"
+                    aria-label="Inverser les unités">
+
+                    ⇄
+
+                </button>
+
+
+                <!-- Unité d'arrivée -->
+
+                <div class="form-group">
+
+                    <label for="uniteArrivee">
+                        Vers :
+                    </label>
+
+                    <select id="uniteArrivee">
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- Message d'erreur -->
+
+            <p id="messageErreur" class="message-erreur"></p>
+
+
+            <!-- Résultat -->
+
+            <div class="resultat">
+
+                <p>Résultat de la conversion</p>
+
+                <h2 id="resultat">0</h2>
+
+            </div>
+
+
+            <!-- Bouton réinitialiser -->
+
+            <button
+                type="button"
+                id="resetButton"
+                class="reset-button">
+
+                Réinitialiser
+
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- =================================
+         3. PIED DE PAGE
+    ================================== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 ConvertiX -
+            Tous droits réservés.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

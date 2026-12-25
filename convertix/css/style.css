@@ -1,0 +1,325 @@
+
+/* ==========================================
+   1. COULEURS ET PARAMETRES GENERAUX
+========================================== */
+
+:root {
+    --marine: #172554;
+    --bleu: #2563EB;
+    --turquoise: #0D9488;
+    --orange: #F97316;
+    --fond: #F1F5F9;
+    --blanc: #FFFFFF;
+    --gris: #64748B;
+    --bordure: #CBD5E1;
+}
+
+/* Enlever les marges par défaut */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Style général */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--fond);
+    color: var(--marine);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==========================================
+   2. EN-TETE
+========================================== */
+
+.header {
+    background-color: var(--marine);
+    color: var(--blanc);
+    text-align: center;
+    padding: 25px 15px;
+}
+
+.logo {
+    display: inline-block;
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.header p {
+    color: #CBD5E1;
+    font-size: 15px;
+}
+
+/* ==========================================
+   3. CONTENU PRINCIPAL
+========================================== */
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Carte du convertisseur */
+
+.convertisseur {
+    background-color: var(--blanc);
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(23, 37, 84, 0.10);
+}
+
+/* ==========================================
+   4. TITRE
+========================================== */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-title h1 {
+    color: var(--marine);
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--gris);
+    font-size: 15px;
+}
+
+/* ==========================================
+   5. CHAMPS DU FORMULAIRE
+========================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    color: var(--marine);
+    font-weight: bold;
+    font-size: 15px;
+}
+
+/* Champs input et select */
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--bordure);
+    border-radius: 8px;
+    font-size: 16px;
+    color: var(--marine);
+    background-color: var(--blanc);
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Effet lorsqu'on clique sur un champ */
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--bleu);
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.25);
+}
+
+/* ==========================================
+   6. CHOIX DES UNITES
+========================================== */
+
+.unites-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.unites-container .form-group {
+    flex: 1;
+}
+
+/* Bouton inverser */
+
+.inverser-button {
+    background-color: var(--bleu);
+    color: var(--blanc);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 25px;
+    cursor: pointer;
+    margin-top: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.inverser-button:hover {
+    background-color: var(--turquoise);
+    transform: rotate(180deg);
+}
+
+/* ==========================================
+   7. MESSAGE D'ERREUR
+========================================== */
+
+.message-erreur {
+    color: #DC2626;
+    font-size: 14px;
+    font-weight: bold;
+    min-height: 22px;
+    margin-bottom: 10px;
+}
+
+/* ==========================================
+   8. RESULTAT
+========================================== */
+
+.resultat {
+    background: linear-gradient(135deg, var(--marine), var(--bleu));
+    color: var(--blanc);
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+.resultat p {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: #DBEAFE;
+}
+
+.resultat h2 {
+    font-size: 32px;
+    color: var(--blanc);
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   9. BOUTON REINITIALISER
+========================================== */
+
+.reset-button {
+    display: block;
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    background-color: var(--orange);
+    color: var(--blanc);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.reset-button:hover {
+    background-color: #EA580C;
+}
+
+/* ==========================================
+   10. PIED DE PAGE
+========================================== */
+
+footer {
+    background-color: var(--marine);
+    color: var(--blanc);
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+
+/* ==========================================
+   11. RESPONSIVE : TABLETTES
+========================================== */
+
+@media screen and (max-width: 768px) {
+
+    main {
+        padding: 35px 15px;
+    }
+
+    .convertisseur {
+        padding: 30px;
+    }
+
+    .section-title h1 {
+        font-size: 26px;
+    }
+
+}
+
+/* ==========================================
+   12. RESPONSIVE : TELEPHONES
+========================================== */
+
+@media screen and (max-width: 480px) {
+
+    .header {
+        padding: 20px 10px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    main {
+        padding: 25px 12px;
+    }
+
+    .convertisseur {
+        padding: 22px 17px;
+    }
+
+    .section-title h1 {
+        font-size: 23px;
+    }
+
+    .section-title p {
+        font-size: 14px;
+    }
+
+    .unites-container {
+        gap: 8px;
+    }
+
+    .inverser-button {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 11px 8px;
+        font-size: 14px;
+    }
+
+    .resultat h2 {
+        font-size: 25px;
+    }
+
+}
