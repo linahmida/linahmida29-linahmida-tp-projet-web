@@ -7,60 +7,391 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Ma To-Do List</title>
+    <title>Dar Zayna | Restaurant Tunisien</title>
 
+    <!-- Fichier CSS -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- Fichier JavaScript -->
     <script src="js/script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- En-tête -->
+    <!-- =================================
+         1. BARRE DE NAVIGATION
+    ================================== -->
+
     <header>
-        <h1>Ma To-Do List</h1>
-        <p>Organisez vos tâches et gérez votre temps !</p>
+
+        <nav class="navbar">
+
+            <!-- Logo du restaurant -->
+            <a href="#accueil" class="logo">
+                دار <span>Zayna</span>
+            </a>
+
+            <!-- Bouton décoratif tunisien -->
+            <button id="menuButton" class="menu-button"
+                aria-label="Ouvrir le menu"
+                aria-expanded="false">
+                ✥
+            </button>
+
+            <!-- Liens de navigation -->
+            <ul id="navLinks">
+
+                <li><a href="#accueil">Accueil</a></li>
+
+                <li><a href="#carte">Notre carte</a></li>
+
+                <li><a href="#apropos">Notre histoire</a></li>
+
+                <li><a href="#reservation">Réservation</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
     </header>
 
-    <!-- Contenu principal -->
+
     <main>
 
-        <section>
+        <!-- =================================
+             2. SECTION ACCUEIL
+        ================================== -->
 
-            <h2>Mes tâches</h2>
+        <section id="accueil" class="hero">
 
-            <!-- Formulaire d'ajout -->
-            <form id="taskForm">
+            <div class="hero-content">
 
-                <label for="taskInput">Ajouter une tâche :</label>
+                <p class="petit-titre">
+                    Bienvenue chez Dar Zayna
+                </p>
 
-                <input
-                    type="text"
-                    id="taskInput"
-                    placeholder="Écrire une nouvelle tâche..."
-                    required
-                >
+                <h1>
+                    Le goût authentique
+                    de la cuisine tunisienne
+                </h1>
 
-                <button type="submit">Ajouter</button>
+                <p>
+                    Découvrez les saveurs de la Tunisie,
+                    entre traditions, générosité et passion.
+                    Une expérience culinaire qui vous rappelle
+                    les repas chaleureux de la maison.
+                </p>
+
+                <a href="#carte">
+                    Découvrir notre carte
+                </a>
+
+            </div>
+
+            <img
+                src="images/restaurant.jpg.jpg"
+                alt="Décoration traditionnelle du restaurant Dar Zayna"
+                class="hero-image">
+
+        </section>
+
+
+        <!-- =================================
+             3. SECTION NOTRE CARTE
+        ================================== -->
+
+        <section id="carte">
+
+            <div class="section-title">
+
+                <h2>Notre carte</h2>
+
+                <p>
+                    Des recettes tunisiennes préparées avec amour.
+                </p>
+
+            </div>
+
+
+            <div class="plats-container">
+
+                <!-- Plat 1 : Couscous -->
+
+                <article class="plat-card">
+
+                    <img
+                        src="images/couscous.jpg.jpg"
+                        alt="Couscous tunisien traditionnel">
+
+                    <div class="plat-info">
+
+                        <h3>Couscous tunisien</h3>
+
+                        <p>
+                            Un délicieux couscous traditionnel
+                            accompagné de légumes et de viande.
+                        </p>
+
+                        <span class="prix">18 DT</span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Plat 2 : Ojja -->
+
+                <article class="plat-card">
+
+                    <img
+                        src="images/ojja.jpg.jpg"
+                        alt="Ojja tunisienne aux merguez">
+
+                    <div class="plat-info">
+
+                        <h3>Ojja merguez</h3>
+
+                        <p>
+                            Une spécialité savoureuse à base de
+                            tomates, d'œufs et de merguez.
+                        </p>
+
+                        <span class="prix">14 DT</span>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Plat 3 : Brik -->
+
+                <article class="plat-card">
+
+                    <img
+                        src="images/brik.jpg.jpg"
+                        alt="Brik tunisienne traditionnelle">
+
+                    <div class="plat-info">
+
+                        <h3>Brik tunisienne</h3>
+
+                        <p>
+                            Une feuille croustillante garnie
+                            d'œuf et de thon.
+                        </p>
+
+                        <span class="prix">8 DT</span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             4. SECTION NOTRE HISTOIRE
+        ================================== -->
+
+        <section id="apropos">
+
+            <div class="section-title">
+
+                <h2>Notre histoire</h2>
+
+                <p>Une maison, une tradition, une passion.</p>
+
+            </div>
+
+            <div class="about-content">
+
+                <p>
+                    Dar Zayna est un restaurant inspiré par
+                    la richesse de la cuisine tunisienne.
+                    Notre objectif est de faire découvrir
+                    les saveurs authentiques de notre pays
+                    dans une ambiance chaleureuse et conviviale.
+                </p>
+
+                <p>
+                    Des recettes traditionnelles aux produits
+                    soigneusement sélectionnés, chaque plat
+                    raconte une histoire et célèbre notre patrimoine.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             5. SECTION RESERVATION
+        ================================== -->
+
+        <section id="reservation">
+
+            <div class="section-title">
+
+                <h2>Réserver une table</h2>
+
+                <p>
+                    Nous serons ravis de vous accueillir !
+                </p>
+
+            </div>
+
+
+            <form id="reservationForm">
+
+                <!-- Nom -->
+
+                <div class="form-group">
+
+                    <label for="nom">Votre nom :</label>
+
+                    <input
+                        type="text"
+                        id="nom"
+                        placeholder="Entrez votre nom">
+
+                    <p id="erreurNom" class="message-erreur"></p>
+
+                </div>
+
+
+                <!-- Date -->
+
+                <div class="form-group">
+
+                    <label for="date">Date de réservation :</label>
+
+                    <input
+                        type="date"
+                        id="date">
+
+                    <p id="erreurDate" class="message-erreur"></p>
+
+                </div>
+
+
+                <!-- Nombre de personnes -->
+
+                <div class="form-group">
+
+                    <label for="personnes">
+                        Nombre de personnes :
+                    </label>
+
+                    <input
+                        type="number"
+                        id="personnes"
+                        min="1"
+                        max="20"
+                        placeholder="Exemple : 4">
+
+                    <p id="erreurPersonnes" class="message-erreur"></p>
+
+                </div>
+
+
+                <!-- Bouton envoyer -->
+
+                <button type="submit">
+                    Confirmer ma réservation
+                </button>
+
+                <!-- Message de succès -->
+
+                <p id="messageSucces" class="message-succes"></p>
 
             </form>
 
-            <!-- Liste des tâches -->
-            <ul id="taskList">
-            </ul>
+        </section>
 
-            <!-- Compteur -->
-            <p id="taskCounter">Tâches restantes : 0</p>
+
+        <!-- =================================
+             6. SECTION CONTACT
+        ================================== -->
+
+        <section id="contact">
+
+            <div class="section-title">
+
+                <h2>Nous contacter</h2>
+
+                <p>
+                    Venez partager un moment gourmand avec nous.
+                </p>
+
+            </div>
+
+
+            <div class="contact-info">
+
+                <p>
+                    <strong>Adresse :</strong>
+                    Tunis, Tunisie
+                </p>
+
+                <p>
+                    <strong>Téléphone :</strong>
+                    +216 XX XXX XXX
+                </p>
+
+                <p>
+                    <strong>Email :</strong>
+                    contact@darzayna.tn
+                </p>
+
+            </div>
 
         </section>
 
     </main>
 
-    <!-- Pied de page -->
+
+    <!-- =================================
+         7. FOOTER
+    ================================== -->
+
     <footer>
-        <p>&copy; 2026 - Ma To-Do List</p>
+
+        <div class="footer-content">
+
+            <h3>دار Zayna</h3>
+
+            <p>
+                L'authenticité de la cuisine tunisienne
+                dans chaque assiette.
+            </p>
+
+            <p>
+                <strong>Horaires :</strong>
+                Tous les jours : 11h00 - 23h00
+            </p>
+
+            <p>
+                <strong>Adresse :</strong>
+                Tunis, Tunisie
+            </p>
+
+        </div>
+
+
+        <div class="copyright">
+
+            <p>
+                &copy; 2026 Dar Zayna.
+                Tous droits réservés.
+            </p>
+
+        </div>
+
     </footer>
 
 </body>
-
 </html>
-

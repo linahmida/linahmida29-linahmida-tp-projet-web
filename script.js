@@ -1,171 +1,193 @@
 
 // ==========================================
-// 1. Recuperer les elements HTML
+// 1. MENU DE NAVIGATION
 // ==========================================
 
-const formulaire = document.getElementById("taskForm");
-const taskInput = document.getElementById("taskInput");
-const taskList = document.getElementById("taskList");
-const taskCounter = document.getElementById("taskCounter");
+// On récupère le bouton et la liste des liens
+const menuButton = document.getElementById("menuButton");
+const navLinks = document.getElementById("navLinks");
 
-// ==========================================
-// 2. Tableau des taches
-// ==========================================
+// Quand on clique sur le symbole tunisien
+menuButton.addEventListener("click", function() {
 
-// Recuperer les anciennes taches sauvegardees
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    // On ajoute ou retire la classe active
+    navLinks.classList.toggle("active");
 
+    // On vérifie si le menu est ouvert
+    if (navLinks.classList.contains("active")) {
 
-// ==========================================
-// 3. Sauvegarder les taches
-// ==========================================
+        // Menu ouvert
+        menuButton.textContent = "×";
+        menuButton.setAttribute("aria-expanded", "true");
 
-function saveTasks() {
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-}
+    } else {
 
-
-// ==========================================
-// 4. Afficher les taches
-// ==========================================
-
-function displayTasks() {
-
-    // Vider la liste avant de la reafficher
-    taskList.textContent = "";
-
-    // Parcourir toutes les taches
-    for (let i = 0; i < tasks.length; i++) {
-
-        // Creer un element li
-        const li = document.createElement("li");
-        li.className = "task-item";
-
-        // Creer le texte de la tache
-        const span = document.createElement("span");
-        span.textContent = tasks[i].text;
-        span.className = "task-text";
-
-        // Si la tache est terminee
-        if (tasks[i].completed === true) {
-            span.classList.add("terminee");
-        }
-
-        // Creer le bouton Terminer
-        const completeButton = document.createElement("button");
-        completeButton.textContent = tasks[i].completed ? "Annuler" : "Terminer";
-        completeButton.type = "button";
-        completeButton.className = "complete-button";
-
-        // Creer le bouton Supprimer
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Supprimer";
-        deleteButton.type = "button";
-        deleteButton.className = "delete-button";
-
-        // Ajouter les boutons dans un conteneur
-        const actions = document.createElement("div");
-        actions.className = "task-actions";
-
-        actions.appendChild(completeButton);
-        actions.appendChild(deleteButton);
-
-        // Ajouter le texte et les boutons dans li
-        li.appendChild(span);
-        li.appendChild(actions);
-
-        // Ajouter li dans la liste ul
-        taskList.appendChild(li);
-
-
-        // ==================================
-        // 5. Terminer une tache
-        // ==================================
-
-        completeButton.addEventListener("click", function() {
-
-            tasks[i].completed = !tasks[i].completed;
-
-            saveTasks();
-            displayTasks();
-
-        });
-
-
-        // ==================================
-        // 6. Supprimer une tache
-        // ==================================
-
-        deleteButton.addEventListener("click", function() {
-
-            tasks.splice(i, 1);
-
-            saveTasks();
-            displayTasks();
-
-        });
+        // Menu fermé
+        menuButton.textContent = "✥";
+        menuButton.setAttribute("aria-expanded", "false");
 
     }
 
-    // ======================================
-    // 7. Actualiser le compteur
-    // ======================================
-
-    let remaining = 0;
-
-    for (let i = 0; i < tasks.length; i++) {
-
-        if (tasks[i].completed === false) {
-            remaining++;
-        }
-
-    }
-
-    taskCounter.textContent = "Taches restantes : " + remaining;
-
-}
+});
 
 
-// ==========================================
-// 8. Ajouter une nouvelle tache
-// ==========================================
+// Fermer le menu après avoir cliqué sur un lien
+const liens = navLinks.querySelectorAll("a");
 
-formulaire.addEventListener("submit", function(event) {
+liens.forEach(function(lien) {
 
-    // Empecher le rechargement de la page
-    event.preventDefault();
+    lien.addEventListener("click", function() {
 
-    // Recuperer le texte
-    const taskText = taskInput.value.trim();
+        navLinks.classList.remove("active");
 
-    // Verifier si le champ est vide
-    if (taskText === "") {
+        menuButton.textContent = "✥";
 
-        alert("Veuillez ecrire une tache !");
-        return;
+        menuButton.setAttribute("aria-expanded", "false");
 
-    }
-
-    // Ajouter la tache dans le tableau
-    tasks.push({
-        text: taskText,
-        completed: false
     });
-
-    // Sauvegarder les taches
-    saveTasks();
-
-    // Afficher les taches
-    displayTasks();
-
-    // Vider le champ
-    taskInput.value = "";
 
 });
 
 
 // ==========================================
-// 9. Afficher les anciennes taches au demarrage
+// 2. FORMULAIRE DE RESERVATION
 // ==========================================
 
-displayTasks();
+// On récupère le formulaire
+const formulaire = document.getElementById("reservationForm");
+
+// On récupère les champs
+const nom = document.getElementById("nom");
+const date = document.getElementById("date");
+const personnes = document.getElementById("personnes");
+
+// On récupère les messages d'erreur
+const erreurNom = document.getElementById("erreurNom");
+const erreurDate = document.getElementById("erreurDate");
+const erreurPersonnes = document.getElementById("erreurPersonnes");
+
+// Message de succès
+const messageSucces = document.getElementById("messageSucces");
+
+
+// ==========================================
+// 3. VALIDATION DU FORMULAIRE
+// ==========================================
+
+formulaire.addEventListener("submit", function(event) {
+
+    // Empêcher le rechargement de la page
+    event.preventDefault();
+
+    // On supprime les anciens messages
+    erreurNom.textContent = "";
+    erreurDate.textContent = "";
+    erreurPersonnes.textContent = "";
+    messageSucces.textContent = "";
+
+    // On enlève les anciennes couleurs
+    nom.classList.remove("valide", "invalide");
+    date.classList.remove("valide", "invalide");
+    personnes.classList.remove("valide", "invalide");
+
+    // Variable pour vérifier le formulaire
+    let formulaireValide = true;
+
+
+    // ----- Vérification du nom -----
+
+    if (nom.value.trim() === "") {
+
+        erreurNom.textContent = "Veuillez entrer votre nom.";
+
+        nom.classList.add("invalide");
+
+        formulaireValide = false;
+
+    } else {
+
+        nom.classList.add("valide");
+
+    }
+
+
+    // ----- Vérification de la date -----
+
+    // On récupère la date d'aujourd'hui
+    const aujourdHui = new Date();
+
+    const annee = aujourdHui.getFullYear();
+    const mois = String(aujourdHui.getMonth() + 1).padStart(2, "0");
+    const jour = String(aujourdHui.getDate()).padStart(2, "0");
+
+    const dateMinimum = annee + "-" + mois + "-" + jour;
+
+    if (date.value === "") {
+
+        erreurDate.textContent = "Veuillez choisir une date.";
+
+        date.classList.add("invalide");
+
+        formulaireValide = false;
+
+    } else if (date.value < dateMinimum) {
+
+        erreurDate.textContent = "La date doit être aujourd'hui ou une date future.";
+
+        date.classList.add("invalide");
+
+        formulaireValide = false;
+
+    } else {
+
+        date.classList.add("valide");
+
+    }
+
+
+    // ----- Vérification du nombre de personnes -----
+
+    const nombre = Number(personnes.value);
+
+    if (
+        personnes.value === "" ||
+        !Number.isInteger(nombre) ||
+        nombre < 1 ||
+        nombre > 20
+    ) {
+
+        erreurPersonnes.textContent =
+            "Choisissez un nombre entre 1 et 20 personnes.";
+
+        personnes.classList.add("invalide");
+
+        formulaireValide = false;
+
+    } else {
+
+        personnes.classList.add("valide");
+
+    }
+
+
+    // ==========================================
+    // 4. RESULTAT DU FORMULAIRE
+    // ==========================================
+
+    if (formulaireValide === true) {
+
+        messageSucces.textContent =
+            "Merci " + nom.value.trim() +
+            " ! Votre demande de réservation a été validée.";
+
+        // Réinitialiser les champs
+        formulaire.reset();
+
+        // Enlever les couleurs vertes
+        nom.classList.remove("valide");
+        date.classList.remove("valide");
+        personnes.classList.remove("valide");
+
+    }
+
+});

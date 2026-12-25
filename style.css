@@ -1,268 +1,536 @@
 
-/* 1. Style général de la page */
-body {
-    background-color: rgb(167, 193, 206);
+/* ==========================================
+   1. COULEURS ET PARAMETRES GENERAUX
+========================================== */
+
+:root {
+    --terracotta: #722F20;
+    --orange: #C66B3D;
+    --dore: #D99A43;
+    --creme: #F7EBD8;
+    --blanc: #FFFFFF;
+    --olive: #344B38;
+    --gris: #666666;
+    --noir: #292522;
 }
-body {
-    font-family: Arial, sans-serif;
-    background-color: rgba(153, 207, 234, 0.93)#F3F5F7;
-    color: #243B53;
+
+/* Enlever les marges par défaut */
+
+* {
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
-/* 2. En-tête */
+/* Style général de la page */
 
-header {
-    text-align: center;
-    padding: 40px 20px 25px;
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--creme);
+    color: var(--noir);
+    line-height: 1.6;
 }
 
-header h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
+/* ==========================================
+   2. BARRE DE NAVIGATION
+========================================== */
 
-header p {
-    color: #64748B;
-    font-size: 16px;
-}
-
-/* 3. Contenu principal */
-
-main {
-    max-width: 650px;
-    margin: 20px auto;
-    padding: 0 20px;
-}
-
-/* 4. Section des tâches */
-
-section {
-    background-color: #FFFFFF;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-}
-
-section h2 {
-    font-size: 23px;
-    margin-top: 0;
-    margin-bottom: 25px;
-}
-
-/* 5. Formulaire */
-
-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-label {
-    width: 100%;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-input {
-    flex: 1;
-    min-width: 0;
-    padding: 12px;
-    border: 1px solid #D8DEE6;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-input:focus {
-    outline: none;
-    border-color: #368A80;
-}
-
-/* 6. Bouton Ajouter */
-
-button {
-    background-color: #368A80;
-    color: #FFFFFF;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 7px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #286E66;
-}
-
-/* 7. Liste des tâches */
-
-ul {
-    padding: 0;
-    margin-top: 25px;
-    list-style: none;
-}
-
-li {
-    background-color: #F3F5F7;
-    padding: 12px;
-    margin-bottom: 10px;
-    border-radius: 7px;
-}
-
-
-
-/* Style des taches */
-
-.task-item {
+.navbar {
+    background-color: var(--terracotta);
+    color: var(--blanc);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+    padding: 18px 8%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-/* Texte de la tache */
+/* Logo */
 
-.task-text {
-    flex: 1;
-    overflow-wrap: anywhere;
+.logo {
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
 }
 
-/* Tache terminee */
-
-.task-text.terminee {
-    text-decoration: line-through;
-    color: #94A3B8;
+.logo span {
+    color: var(--dore);
 }
 
-/* Conteneur des boutons */
+/* Liste des liens */
 
-.task-actions {
+#navLinks {
     display: flex;
-    gap: 8px;
+    list-style: none;
+    gap: 30px;
 }
 
-/* Bouton terminer */
-
-.complete-button {
-    background-color: #368A80;
+#navLinks a {
+    color: var(--blanc);
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
 }
 
-/* Bouton supprimer */
-
-.delete-button {
-    background-color: #DC6262;
+#navLinks a:hover {
+    color: var(--dore);
 }
 
-.delete-button:hover {
-    background-color: #B84242;
+/* Bouton hamburger */
+
+.menu-button {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--blanc);
+    font-size: 28px;
+    cursor: pointer;
 }
 
+/* ==========================================
+   3. SECTION ACCUEIL
+========================================== */
 
-/* 8. Compteur */
+.hero {
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 70px 8%;
+    background-color: var(--olive);
+    color: var(--blanc);
+}
 
-#taskCounter {
-    color: #64748B;
+.hero-content {
+    max-width: 550px;
+}
+
+.petit-titre {
+    color: var(--dore);
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* Bouton découvrir la carte */
+
+.hero-content a {
+    display: inline-block;
+    background-color: var(--dore);
+    color: var(--noir);
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-content a:hover {
+    background-color: var(--blanc);
+    transform: translateY(-3px);
+}
+
+/* Image de l'accueil */
+
+.hero-image {
+    width: 45%;
+    max-width: 500px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================
+   4. TITRES DES SECTIONS
+========================================== */
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title h2 {
+    color: var(--terracotta);
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--gris);
+    font-size: 16px;
+}
+
+/* ==========================================
+   5. SECTION MENU / PLATS
+========================================== */
+
+#carte {
+    padding: 80px 8%;
+}
+
+.plats-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* Carte de chaque plat */
+
+.plat-card {
+    background-color: var(--blanc);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plat-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+/* Image des plats */
+
+.plat-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+/* Informations du plat */
+
+.plat-info {
+    padding: 22px;
+}
+
+.plat-info h3 {
+    color: var(--terracotta);
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.plat-info p {
+    color: var(--gris);
+    margin-bottom: 15px;
+}
+
+/* Prix */
+
+.prix {
+    display: block;
+    color: var(--orange);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   6. SECTION A PROPOS
+========================================== */
+
+#apropos {
+    padding: 80px 8%;
+    background-color: var(--olive);
+    color: var(--blanc);
+}
+
+#apropos .section-title h2 {
+    color: var(--dore);
+}
+
+#apropos .section-title p {
+    color: var(--blanc);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* ==========================================
+   7. SECTION RESERVATION
+========================================== */
+
+#reservation {
+    padding: 80px 8%;
+}
+
+/* Formulaire */
+
+#reservationForm {
+    max-width: 600px;
+    margin: auto;
+    padding: 35px;
+    background-color: var(--blanc);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+}
+
+/* Chaque champ */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--terracotta);
+}
+
+/* Champs de saisie */
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #CCCCCC;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: var(--orange);
+}
+
+/* Bouton de réservation */
+
+#reservationForm button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--terracotta);
+    color: var(--blanc);
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#reservationForm button:hover {
+    background-color: var(--orange);
+}
+
+/* Messages d'erreur et de succès */
+
+.message-erreur {
+    color: #D62828;
     font-size: 14px;
-    margin-top: 20px;
+    margin-top: 5px;
 }
 
-/* 9. Pied de page */
+.message-succes {
+    color: var(--olive);
+    font-weight: bold;
+    text-align: center;
+    margin-top: 18px;
+}
+
+/* Classes utilisées par JavaScript */
+
+.valide {
+    border: 2px solid #198754 !important;
+}
+
+.invalide {
+    border: 2px solid #D62828 !important;
+}
+
+/* ==========================================
+   8. SECTION CONTACT
+========================================== */
+
+#contact {
+    padding: 70px 8%;
+    background-color: #F0DDC2;
+}
+
+.contact-info {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-info p {
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+/* ==========================================
+   9. FOOTER
+========================================== */
 
 footer {
+    background-color: var(--terracotta);
+    color: var(--blanc);
+    padding: 35px 8% 20px;
     text-align: center;
-    color: #64748B;
-    font-size: 13px;
-    padding: 25px;
 }
 
-/* 10. Adaptation aux petits écrans */
+.footer-content h3 {
+    color: var(--dore);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
 
+.footer-content p {
+    margin: 8px 0;
+}
 
-/* =====================================
-   TABLETTES
-   ===================================== */
+.copyright {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+}
 
-@media screen and (max-width: 768px) {
+/* ==========================================
+   10. RESPONSIVE : TABLETTES
+========================================== */
 
-    main {
-        max-width: 600px;
-        padding: 0 18px;
+@media screen and (max-width: 900px) {
+
+    .navbar {
+        padding: 18px 5%;
     }
 
-    section {
-        padding: 25px;
+    .hero {
+        padding: 60px 5%;
+        gap: 25px;
     }
 
-    header {
-        padding: 30px 15px 20px;
+    .hero h1 {
+        font-size: 38px;
     }
 
-    .task-item {
-        gap: 10px;
+    .plats-container {
+        grid-template-columns: repeat(2, 1fr);
     }
 
 }
 
+/* ==========================================
+   11. RESPONSIVE : TELEPHONES
+========================================== */
 
-/* =====================================
-   SMARTPHONES
-   ===================================== */
+@media screen and (max-width: 600px) {
 
-@media screen and (max-width: 500px) {
+    /* Navigation mobile */
 
-    header h1 {
-        font-size: 26px;
+    .navbar {
+        padding: 15px 5%;
     }
 
-    header p {
-        font-size: 14px;
+    .menu-button {
+        display: block;
     }
 
-    main {
-        margin: 10px auto;
-        padding: 0 12px;
-    }
-
-    section {
-        padding: 20px;
-    }
-
-    section h2 {
-        font-size: 21px;
-    }
-
-    form {
+    #navLinks {
+        display: none;
         flex-direction: column;
-    }
-
-    input {
-        width: auto;
-    }
-
-    button {
+        position: absolute;
+        top: 65px;
+        left: 0;
         width: 100%;
+        background-color: var(--terracotta);
+        text-align: center;
+        padding: 20px 0;
+        gap: 20px;
     }
 
-    .task-item {
+    /* Classe ajoutée par JavaScript */
+
+    #navLinks.active {
+        display: flex;
+    }
+
+    /* Accueil */
+
+    .hero {
         flex-direction: column;
-        align-items: stretch;
+        text-align: center;
+        padding: 50px 6%;
     }
 
-    .task-actions {
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero-image {
         width: 100%;
+        height: 250px;
     }
 
-    .task-actions button {
-        flex: 1;
-        padding: 10px 5px;
-        font-size: 12px;
+    /* Menu */
+
+    #carte {
+        padding: 55px 6%;
     }
 
-    footer {
-        padding: 20px;
+    .plats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 29px;
+    }
+
+    /* A propos */
+
+    #apropos {
+        padding: 55px 6%;
+    }
+
+    .about-content {
+        font-size: 16px;
+    }
+
+    /* Reservation */
+
+    #reservation {
+        padding: 55px 6%;
+    }
+
+    #reservationForm {
+        padding: 22px;
+    }
+
+    /* Contact */
+
+    #contact {
+        padding: 50px 6%;
     }
 
 }
+.menu-button {
+    color: var(--dore);
+    font-size: 32px;
+    transition: transform 0.3s;
+}
 
+.menu-button:hover {
+    transform: rotate(45deg);
+    color: var(--blanc);
+}
