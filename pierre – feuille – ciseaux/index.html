@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pierre - Feuille - Ciseaux</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- En-tête -->
+    <header class="header">
+        <a href="#" class="logo">
+            SHIFU<span>MI</span>
+        </a>
+
+        <p>Le jeu classique contre l'ordinateur</p>
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="jeu">
+
+        <!-- Titre -->
+        <section class="section-title">
+            <h1>Pierre - Feuille - Ciseaux</h1>
+            <p>Choisis ton coup et essaie de battre l'ordinateur !</p>
+        </section>
+
+        <!-- Scores -->
+        <section class="scores-container">
+
+            <article class="score joueur">
+                <h2>Joueur</h2>
+                <p id="scoreJoueur">0</p>
+            </article>
+
+            <article class="score ordinateur">
+                <h2>Ordinateur</h2>
+                <p id="scoreOrdinateur">0</p>
+            </article>
+
+        </section>
+
+        <p class="objectif">Le premier à atteindre 5 points gagne !</p>
+
+        <!-- Zone de combat -->
+        <section class="combat">
+
+            <div class="choix">
+                <h3>Ton choix</h3>
+                <div class="symbole" id="choixJoueur">❔</div>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="choix">
+                <h3>Choix de l'ordinateur</h3>
+                <div class="symbole" id="choixOrdinateur">❔</div>
+            </div>
+
+        </section>
+
+        <!-- Résultat -->
+        <section class="resultat">
+            <h2 id="messageResultat">Prêt à jouer ?</h2>
+            <p id="messageDetail">Choisis pierre, feuille ou ciseaux.</p>
+        </section>
+
+        <!-- Boutons de choix -->
+        <section class="choix-container">
+
+            <h2>Fais ton choix :</h2>
+
+            <div class="boutons-choix">
+
+                <button class="choix-button" data-choix="pierre">
+                    <span>✊</span>
+                    <p>Pierre</p>
+                </button>
+
+                <button class="choix-button" data-choix="feuille">
+                    <span>✋</span>
+                    <p>Feuille</p>
+                </button>
+
+                <button class="choix-button" data-choix="ciseaux">
+                    <span>✌️</span>
+                    <p>Ciseaux</p>
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Historique -->
+        <section class="historique">
+
+            <h2>Historique des manches</h2>
+
+            <ul id="historiqueListe">
+                <li>Aucune manche jouée pour le moment.</li>
+            </ul>
+
+        </section>
+
+        <!-- Bouton réinitialiser -->
+        <button id="resetButton" class="reset-button">
+            ↻ Rejouer / Réinitialiser
+        </button>
+
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <p>SHIFUMI - Pierre, Feuille, Ciseaux</p>
+    </footer>
+
+</body>
+</html>
+
